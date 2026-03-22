@@ -1,0 +1,143 @@
+# Default prompt templates for wiki page generation.
+# Template variables replaced at runtime:
+#   {languages}           - detected project languages (e.g. "Python, TypeScript")
+#   {mermaid_instruction} - instruction to include Mermaid diagrams (or empty string)
+
+Home: |
+  Generate a Home page for this project's wiki.
+
+  Languages: {languages}
+
+  This page is the first thing visitors see. Include:
+  - A welcoming introduction that summarises what the project does and why it exists.
+  - A bullet list of key features and capabilities.
+  - A quick-start code snippet showing the simplest way to get running (install + hello-world usage).
+  - A navigation section with links to the other wiki pages (Installation, Architecture, API Reference, Configuration, Security, Examples, FAQ, Troubleshooting).
+
+  {mermaid_instruction}
+
+  Output ONLY the markdown.
+
+Installation: |
+  Generate an Installation page for this project's wiki.
+
+  Languages: {languages}
+
+  Cover every reasonable installation method:
+  - Package manager install (pip, npm, cargo, etc. as appropriate for the detected languages).
+  - Installing from source (git clone, build steps).
+  - Docker-based setup if a Dockerfile or docker-compose file is present.
+  - Prerequisites and system requirements (runtime versions, OS notes).
+  - Verification steps to confirm a successful install.
+
+  {mermaid_instruction}
+
+  Output ONLY the markdown.
+
+Architecture: |
+  Generate an Architecture page for this project's wiki.
+
+  Languages: {languages}
+
+  Describe the high-level architecture:
+  - Major components and modules and what each is responsible for.
+  - How components connect and communicate with each other.
+  - Data flow through the system from input to output.
+  - Key design decisions and trade-offs.
+
+  {mermaid_instruction} Suggested diagrams: a component diagram (use a Mermaid flowchart) showing how modules relate, and a sequence diagram showing a typical request/data flow through the system.
+
+  Output ONLY the markdown.
+
+API-Reference: |
+  Generate an API Reference page for this project's wiki.
+
+  Languages: {languages}
+
+  Document all public APIs, classes, and functions:
+  - Group entries by module or namespace.
+  - For each entry include: signature, parameters with types, return type, and a brief description.
+  - Note any exceptions or errors that may be raised.
+  - Include short inline usage examples where helpful.
+
+  {mermaid_instruction} Suggested diagrams: a classDiagram showing class hierarchies and relationships, or a flowchart showing how the main API entry points connect.
+
+  Output ONLY the markdown.
+
+Configuration: |
+  Generate a Configuration page for this project's wiki.
+
+  Languages: {languages}
+
+  Document every configuration option:
+  - List each option with its key name, expected type, default value, and description.
+  - Present options in a table or structured list grouped by category.
+  - Explain environment variable overrides and their naming convention.
+  - Provide a complete example configuration file with comments.
+
+  {mermaid_instruction}
+
+  Output ONLY the markdown.
+
+Security: |
+  Generate a Security page for this project's wiki.
+
+  Languages: {languages}
+
+  Cover the project's security posture:
+  - Authentication and authorisation mechanisms.
+  - Input validation and sanitisation approach.
+  - Security-related configuration options and their recommended values.
+  - Best practices for secure deployment and operation.
+  - How to report security vulnerabilities (if documented in the repo).
+
+  {mermaid_instruction}
+
+  Output ONLY the markdown.
+
+Examples: |
+  Generate an Examples page for this project's wiki.
+
+  Languages: {languages}
+
+  Provide practical, real-world usage examples:
+  - Draw from the project's examples/ directory if it exists; otherwise infer representative use cases from the codebase.
+  - For each example include a title, a short explanation of what it demonstrates, and a complete runnable code block.
+  - Progress from simple to advanced scenarios.
+  - Note any prerequisites or setup required before running each example.
+
+  {mermaid_instruction}
+
+  Output ONLY the markdown.
+
+FAQ: |
+  Generate a FAQ page for this project's wiki.
+
+  Languages: {languages}
+
+  Compile frequently asked questions organised into categories:
+  - General / Overview: what the project is, supported versions, licence.
+  - Setup: common installation and configuration questions.
+  - Performance: resource usage, scaling, optimisation tips.
+  - Integration: how to use with other tools, frameworks, or CI/CD pipelines.
+  - Answer each question concisely and link to other wiki pages for deeper detail.
+
+  {mermaid_instruction}
+
+  Output ONLY the markdown.
+
+Troubleshooting: |
+  Generate a Troubleshooting page for this project's wiki.
+
+  Languages: {languages}
+
+  Help users diagnose and fix common problems:
+  - List common issues grouped by category (installation, runtime, configuration, networking, etc.).
+  - For each issue provide: symptom, likely cause, and step-by-step solution.
+  - Explain how to enable debug or verbose logging.
+  - Describe how to collect diagnostic information for bug reports.
+  - Include a "Still stuck?" section pointing to issue tracker and community channels.
+
+  {mermaid_instruction}
+
+  Output ONLY the markdown.
