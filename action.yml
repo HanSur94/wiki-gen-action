@@ -1,0 +1,76 @@
+name: 'Wiki Gen Action'
+description: 'Auto-generate wiki documentation for any GitHub project using Claude API'
+author: 'Hannes Suhr'
+
+inputs:
+  anthropic_api_key:
+    description: 'Anthropic API key'
+    required: true
+  wiki_pat:
+    description: 'GitHub PAT with wiki push access (requires repo scope for classic PATs, or contents:write for fine-grained PATs; add pull-requests:write if using push_strategy: pr)'
+    required: true
+  model:
+    description: 'Claude model for Pass 2 page generation. Pass 1 always uses claude-haiku-4-5 for cost efficiency.'
+    default: 'claude-haiku-4-5'
+  config_path:
+    description: 'Path to docs config file. If the file does not exist (default or custom path), auto-discovery runs.'
+    default: '.github/docs-config.yml'
+  dry_run:
+    description: 'Generate pages without pushing to wiki'
+    default: 'false'
+  push_strategy:
+    description: 'How to push wiki updates: "direct" (push to wiki repo) or "pr" (commit wiki files to a docs/ branch in the main repo and open a PR for review)'
+    default: 'direct'
+  auto_merge:
+    description: 'Auto-merge wiki update PRs via gh pr merge --auto (only with push_strategy: pr). Note: requires branch protection to allow auto-merge and may not satisfy required-reviews if the workflow token is the PR creator.'
+    default: 'false'
+
+outputs:
+  pages_updated:
+    description: 'Number of wiki pages successfully written'
+    value: ${{ steps.generate.outputs.pages_updated }}
+  pages_failed:
+    description: 'Number of wiki pages that failed generation'
+    value: ${{ steps.generate.outputs.pages_failed }}
+  wiki_commit_sha:
+    description: 'Git SHA of the wiki commit (empty on dry_run or no changes)'
+    value: ${{ steps.push.outputs.wiki_commit_sha }}
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.12'
+
+    - name: Install dependencies
+      shell: bash
+      run: pip install anthropic pyyaml
+
+    - name: Discover and generate wiki pages
+      id: generate
+      shell: bash
+      env:
+        ANTHROPIC_API_KEY: ${{ inputs.anthropic_api_key }}
+        INPUT_MODEL: ${{ inputs.model }}
+        INPUT_CONFIG_PATH: ${{ inputs.config_path }}
+        INPUT_DRY_RUN: ${{ inputs.dry_run }}
+      run: |
+        python ${{ github.action_path }}/scripts/discover.py
+        python ${{ github.action_path }}/scripts/generate.py
+
+    - name: Push wiki
+      id: push
+      if: inputs.dry_run != 'true'
+      shell: bash
+      env:
+        WIKI_PAT: ${{ inputs.wiki_pat }}
+        PUSH_STRATEGY: ${{ inputs.push_strategy }}
+        AUTO_MERGE: ${{ inputs.auto_merge }}
+        GITHUB_REPOSITORY: ${{ github.repository }}
+      run: bash ${{ github.action_path }}/scripts/push_wiki.sh
+
+branding:
+  icon: 'book-open'
+  color: 'blue'
